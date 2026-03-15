@@ -1,0 +1,9 @@
+google
+google-cloud-storage
+google-cloud-bigquery
+google-cloud-pubsub
+google-cloud-dataflow
+pandas
+pyarrow
+avro-python3
+faker

@@ -1,0 +1,6 @@
+google-cloud-aiplatform
+google-cloud-storage
+tensorflow==2.14.0
+torch==2.1.0
+tensorboard
+faker

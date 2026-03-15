@@ -1,0 +1,19 @@
+# Terraform
+.terraform*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.*
+*.tfvars
+*.tfvars.*
+.terraform.*
+*.terraform*
+
+# VSCode
+.vscode
+
+# Windows
+Thumbs.db
+
+# icons
+icons/

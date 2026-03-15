@@ -1,0 +1,5 @@
+google-cloud-aiplatform
+google-cloud-storage
+google-cloud-bigquery
+requests
+faker

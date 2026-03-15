@@ -1,0 +1,38 @@
+# KMS Keyring
+resource "google_kms_key_ring" "keyring" {
+  count = var.enable_cmek ? 1 : 0
+
+  name     = local.kms_keyring_name
+  location = var.region
+  project  = var.project_id
+
+  depends_on = [google_project_service.required_apis]
+}
+
+# KMS Crypto Key
+resource "google_kms_crypto_key" "key" {
+  count = var.enable_cmek ? 1 : 0
+
+  name     = local.kms_key_name
+  key_ring = google_kms_key_ring.keyring[0].id
+
+  rotation_period = "7776000s" # 90 days
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+# Grant GCS service account access to KMS key
+resource "google_kms_crypto_key_iam_member" "gcs_kms" {
+  count = var.enable_cmek ? 1 : 0
+
+  crypto_key_id = google_kms_crypto_key.key[0].id
+  role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
+  member        = "serviceAccount:service-${data.google_project.project.number}@gs-project-accounts.iam.gserviceaccount.com"
+}
+
+# Data source for project
+data "google_project" "project" {
+  project_id = var.project_id
+}

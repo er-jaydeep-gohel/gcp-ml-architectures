@@ -1,0 +1,7 @@
+google-cloud-aiplatform
+google-cloud-storage
+google-cloud-bigquery
+kfp==2.4.0
+pandas
+scikit-learn
+faker

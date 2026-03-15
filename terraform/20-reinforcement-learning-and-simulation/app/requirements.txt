@@ -1,0 +1,6 @@
+# No specific dependencies for the simulation script
+# In a real scenario, you might need:
+# google-cloud-storage
+# google-cloud-aiplatform
+# tf-agents
+# gym
